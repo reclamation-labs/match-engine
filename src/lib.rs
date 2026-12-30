@@ -1,0 +1,39 @@
+//! Matchmaking and match coordination for multiplayer games.
+//!
+//! Start with [`engine`]: one [`Engine`](engine::Engine) takes players from a
+//! queue to a settled result, for any kind of match that a
+//! [`Format`](format::Format) can describe.
+//!
+//! The parts can also be used alone:
+//!
+//! - [`mod@format`] describes a kind of match;
+//! - [`formation`] decides who plays whom, now or a little later;
+//! - [`conduct`] keeps track of broken commitments;
+//! - [`ratings`] changes ratings after a result.
+//!
+//! The library has no dependencies, reads no clock, uses no randomness and
+//! does no input or output. The same calls give the same answers.
+#![forbid(unsafe_code)]
+
+pub mod conduct;
+pub mod engine;
+pub mod format;
+pub mod formation;
+pub mod ratings;
+
+mod search;
+
+struct InvalidId;
+
+/// Every id and name: 1 to 64 bytes of UTF-8 without control characters.
+fn validate_id(id: &str) -> Result<(), InvalidId> {
+    if id.is_empty() || id.len() > 64 || id.chars().any(char::is_control) {
+        return Err(InvalidId);
+    }
+    Ok(())
+}
+
+/// Compiles and runs the quick start of the README.
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+struct Readme;

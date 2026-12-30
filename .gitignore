@@ -1,0 +1,15 @@
+# Local editor and operating-system files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Local environment configuration
+.env
+.env.local
+
+# Rust build output
+/target/
+
+# This library has no dependencies to lock
+Cargo.lock

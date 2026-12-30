@@ -1,0 +1,16 @@
+[package]
+name = "match-engine"
+version = "0.1.0"
+authors = ["Reclamation Labs LLC <support@subspacereclamation.com>"]
+edition = "2024"
+rust-version = "1.100.0"
+publish = false
+license = "MIT"
+description = "Deterministic matchmaking and competition coordination for SubSpace and multiplayer games"
+repository = "https://github.com/reclamation-labs/match-engine"
+readme = "README.md"
+include = [
+    "/Cargo.toml", "/README.md", "/CHANGELOG.md", "/CONTRIBUTING.md",
+    "/SECURITY.md", "/LICENSE", "/BRAND.md", "/docs/*.md", "/src/*.rs",
+    "/tests/*.rs", "/examples/*.rs",
+]
