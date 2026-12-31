@@ -9,10 +9,12 @@
 //! - [`mod@format`] describes a kind of match;
 //! - [`formation`] decides who plays whom, now or a little later;
 //! - [`conduct`] keeps track of broken commitments;
-//! - [`ratings`] changes ratings after a result.
+//! - [`ratings`] changes ratings after a result;
+//! - [`skill`] is an MMR: Elo, Glicko, OpenSkill or your own, for any teams.
 //!
 //! The library has no dependencies, reads no clock, uses no randomness and
-//! does no input or output. The same calls give the same answers.
+//! does no input or output. The same calls give the same answers, except that
+//! an MMR may differ in the last digits between platforms.
 #![forbid(unsafe_code)]
 
 pub mod conduct;
@@ -20,6 +22,7 @@ pub mod engine;
 pub mod format;
 pub mod formation;
 pub mod ratings;
+pub mod skill;
 
 mod search;
 

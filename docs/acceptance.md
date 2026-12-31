@@ -24,6 +24,7 @@ The simulations make the debug tests take about a minute.
 | R1 to R6 | `conduct_contract.rs` | The host's weights and ladder, recovery, pardons, failed ready checks |
 | E1 to E14 | `engine_contract.rs` | See below |
 | E9 | `ratings_contract.rs` | Known cases, 6,003 pairs of averages and results, and 20,000 random matches of 2 to 16 sides |
+| The MMR | `skill_contract.rs` | 15,000 duels against Glicko written out a second time, OpenSkill against the answers of the JavaScript library openskill 4.1 to nine decimals, Elo against the rule of the engine, 5,000 random matches of 2 to 16 sides in every system, and that doing what is expected leads nowhere |
 | E2 to E13 together | `engine_simulation.rs` | See below |
 
 ## The engine, requirement by requirement
