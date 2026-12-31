@@ -43,7 +43,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for example in single_match team_match any_zone population_sim rating_sim external_links; do
+          for example in single_match team_match any_zone population_sim rating_sim external_links mmr skill_sim; do
             cargo +1.100.0 run --offline --quiet --example "$example" > "$RUNNER_TEMP/$example-debug.txt"
             cargo +1.100.0 run --offline --release --quiet --example "$example" > "$RUNNER_TEMP/$example-release.txt"
             cmp "$RUNNER_TEMP/$example-debug.txt" "$RUNNER_TEMP/$example-release.txt"
