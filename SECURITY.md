@@ -2,7 +2,7 @@
 
 ## Supported scope
 
-Version 0.1.0 is a developer preview, not a production network service. No stable supported version or security response SLA is established.
+Version 0.2.0 is a developer preview, not a production network service. No stable supported version or security response SLA is established.
 
 The library is a trusted in-process component. Applications must authenticate users and hosts, authorize administrative operations, enforce external resource limits and provide canonical identifiers. Match references are lookup keys; host capabilities are not remote credentials. Custom rating functions must be trusted, bounded and deterministic.
 

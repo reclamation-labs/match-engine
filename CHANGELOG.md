@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0 (2026-12-31)
+
+- `skill`: an MMR with Elo, Glicko, OpenSkill (Plackett-Luce and Bradley-Terry) or a system of your own, for 2 to 16 sides of any size. Clear wins, substitutes, casual matches and what teammates did can count.
+- `ladder`: standings, placement matches, ranks, leaderboards, seasons and records. Results can be taken back or corrected, rules can change, and everything is worked out again. Saves to text and reads it again.
+- `ladder::Ladder::review`: which rules would have predicted your own matches best.
+- `subspace`: 35 ready-made modes from SVS 1v1 to Powerball 16v16.
+- `teams`: two even teams out of whoever is there.
+- Example `mmr`, an evening of 4v4, and `skill_sim`, a study with invented players.
+
+Nothing in 0.1.0 has changed.
+
 ## 0.1.0 (2026-12-30)
 
 First developer preview.

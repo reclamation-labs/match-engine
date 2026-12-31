@@ -11,9 +11,9 @@ This is the intended scope, not a compatibility claim or a release schedule.
 | 1. Match lifecycle | Queue, ready checks, one match per player, places, results that count once, simple ratings | Working for every format |
 | 2. Any format | Formats described as data, groups, sides of 1 to 32, uneven sides, free-for-all, look-ahead, renegs | Working |
 | 3. One engine | Stages 1 and 2 as one, from the queue to the result; see [the requirements](foundation.md) | Working, tested with invented players |
-| 4. Ratings | Ratings with uncertainty, for any number of sides, tested on synthetic players | Next |
-| 5. Team building | Captains and picking, positions such as a goalkeeper, substitutes and refilling a side | Planned |
-| 6. Any server | Save and restore, and a language-neutral interface for servers not written in Rust | Planned |
+| 4. Ratings | An MMR with uncertainty, for any number of sides, tested with invented players | Working; the host keeps the numbers |
+| 5. Team building | Captains and picking, positions such as a goalkeeper, substitutes and refilling a side | Next |
+| 6. Any server | Ratings that survive a restart, and a language-neutral interface for servers not written in Rust | Working, as [Match Engine Server](https://github.com/reclamation-labs/match-engine-server). Saving the queue and running matches is planned |
 | 7. First server adapter | A tested connection to one public SubSpace server | Planned |
 
 Replays and events stay separate. The library offers match references that other tools can link to; it does not record games or schedule tournaments.

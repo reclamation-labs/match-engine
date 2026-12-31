@@ -6,7 +6,7 @@ A Rust library that runs matchmaking for multiplayer games: who plays whom, on w
 
 You describe a kind of match, such as a duel, four against four, ten against ten, hockey that can start with fewer players, or a free-for-all. The engine keeps the queue, forms the matches, asks everyone if they are ready, records the result once and updates the ratings. Your server does the rest: players, networking, storage and the game itself.
 
-**Status:** 0.1.0, a developer preview. The interface may change before 1.0. Rust 2024, no dependencies.
+**Status:** 0.2.0, a developer preview. The interface may change before 1.0. Rust 2024, no dependencies.
 
 ## Quick start
 
@@ -16,12 +16,14 @@ You need Rust 1.100.0. The library is distributed as source and is not in a pack
 cargo run --offline --example single_match
 ```
 
-To use it from your own project, add a path dependency on the source folder:
+To use it from your own project, add the release you want:
 
 ```toml
 [dependencies]
-match-engine = { path = "../match-engine" }
+match-engine = { git = "https://github.com/reclamation-labs/match-engine", tag = "v0.2.0" }
 ```
+
+Not writing Rust? [Match Engine Server](https://github.com/reclamation-labs/match-engine-server) offers the same to bots and servers in any language.
 
 A whole duel:
 
@@ -68,9 +70,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 | Places | A server, arena or slot is never given to two matches and stays taken until you say it is clear |
 | Results | A ranking of the sides, with ties. It counts once, however often it is reported |
 | Ratings | None, a fixed step, a simple Elo-style rule, or your own function |
+| MMR | Elo, Glicko, OpenSkill or your own, for 1v1 to 32v32 and free-for-all. Clear wins, substitutes, casual matches and what each player did can count. See the [MMR guide](docs/mmr.md) |
+| Ladders | Placement matches, ranks, leaderboards for a month or for ever, seasons, records with and against each other. Wrong results can be taken back, and new rules work out the past again |
+| SubSpace | 35 ready-made modes: SVS, Trench Wars, Extreme Games, Powerball, Hockey and free-for-all, from 1v1 to 16v16 |
+| Even teams | The fairest split of whoever is there |
 | Events | Every change, in order, for your logs, displays or storage |
 
-The same calls always give the same answers. A call that fails changes nothing.
+The same calls always give the same answers on the same build. Between platforms, an MMR may differ in the last digits. A call that fails changes nothing.
 
 ## Examples
 
@@ -82,22 +88,25 @@ cargo run --offline --example NAME
 | --- | --- |
 | `single_match` | One duel, from the queue to a cleared place |
 | `team_match` | Four against four with a group, a decline, a penalty and a player who leaves early |
+| `mmr` | An evening of 4v4 base duels: balanced teams, a leaderboard, and which rules fit best |
 | `any_zone` | Six kinds of match in one engine, and hockey that waits for a fuller game |
 | `external_links` | Following events, and linking matches to recordings of your own |
 | `population_sim` | [A study](docs/population-study.md) of how settings change waiting and balance (use `--release`) |
 | `rating_sim` | [A study](docs/rating-study.md) of the two built-in rating rules |
+| `skill_sim` | [A study](docs/rating-study.md#mmr) of the rating systems for every size of team (use `--release`) |
 
 ## Limits
 
 - State is in memory only. A restart loses the queue, running matches, penalties and history.
-- There is no network interface. Your program must check who players and servers are before it calls the engine.
+- There is no network interface in the library. Your program must check who players and servers are before it calls the engine.
 - No game server integration is included, and compatibility with any server is not claimed.
-- Everything has been tested with invented players only. The ratings are simple baselines, not calibrated for any game.
+- Everything has been tested with invented players only. The ratings and the MMR are not calibrated for any game.
 - Very large or strict formats may get a good match rather than a proven best one. The engine says which it is.
 - Rust 1.100.0 is the only version that is tested.
 
 ## Documentation
 
+- [MMR guide](docs/mmr.md): rating systems, ladders and SubSpace modes.
 - [Integration guide](docs/integration.md): how to connect a server, step by step.
 - [Forming matches](docs/formation.md): formats, limits, patience, looking ahead and penalties in detail.
 - [What is tested](docs/acceptance.md): every requirement and its evidence.
