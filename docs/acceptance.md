@@ -26,6 +26,7 @@ The simulations make the debug tests take about a minute.
 | E9 | `ratings_contract.rs` | Known cases, 6,003 pairs of averages and results, and 20,000 random matches of 2 to 16 sides |
 | The MMR | `skill_contract.rs` | 15,000 duels against Glicko written out a second time, OpenSkill against the answers of the JavaScript library openskill 4.1 to nine decimals, Elo against the rule of the engine, 5,000 random matches of 2 to 16 sides in every system, and that doing what is expected leads nowhere |
 | Even teams | `teams_contract.rs` | Every possible split up to ten players, groups that stay together, 64 players, and groups that cannot be split |
+| Ladders | `ladder_contract.rs` | Reports in any order, taken back and corrected ones, new rules, changes the past cannot take, text there and back, boards and seasons |
 | E2 to E13 together | `engine_simulation.rs` | See below |
 
 ## The engine, requirement by requirement

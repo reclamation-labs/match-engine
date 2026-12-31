@@ -38,9 +38,11 @@
 //! ```
 //!
 //! Keep one [`Skill`] for each player **and kind of match**: a good duelist is
-//! not yet a good team player.
+//! not yet a good team player. [`ladder`](crate::ladder) does that.
 //!
 //! The default numbers are starting points and not calibrated for any game.
+//! [`Ladder::review`](crate::ladder::Ladder::review) tells which rules would
+//! have predicted your own matches best.
 #![forbid(unsafe_code)]
 
 use crate::format::{MAX_SIDE_PLAYERS, MAX_SIDES, MIN_SIDES};

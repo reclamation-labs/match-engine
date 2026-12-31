@@ -11,6 +11,7 @@
 //! - [`conduct`] keeps track of broken commitments;
 //! - [`ratings`] changes ratings after a result;
 //! - [`skill`] is an MMR: Elo, Glicko, OpenSkill or your own, for any teams;
+//! - [`ladder`] keeps players, records, ranks, seasons and leaderboards;
 //! - [`teams`] makes two even teams out of whoever is there.
 //!
 //! The library has no dependencies, reads no clock, uses no randomness and
@@ -22,6 +23,7 @@ pub mod conduct;
 pub mod engine;
 pub mod format;
 pub mod formation;
+pub mod ladder;
 pub mod ratings;
 pub mod skill;
 pub mod teams;
