@@ -46,3 +46,8 @@ fn validate_id(id: &str) -> Result<(), InvalidId> {
 #[cfg(doctest)]
 #[doc = include_str!("../README.md")]
 struct Readme;
+
+/// Compiles and runs the examples of the MMR guide.
+#[cfg(doctest)]
+#[doc = include_str!("../docs/mmr.md")]
+struct MmrGuide;
