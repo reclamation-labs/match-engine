@@ -10,7 +10,8 @@
 //! - [`formation`] decides who plays whom, now or a little later;
 //! - [`conduct`] keeps track of broken commitments;
 //! - [`ratings`] changes ratings after a result;
-//! - [`skill`] is an MMR: Elo, Glicko, OpenSkill or your own, for any teams.
+//! - [`skill`] is an MMR: Elo, Glicko, OpenSkill or your own, for any teams;
+//! - [`teams`] makes two even teams out of whoever is there.
 //!
 //! The library has no dependencies, reads no clock, uses no randomness and
 //! does no input or output. The same calls give the same answers, except that
@@ -23,6 +24,7 @@ pub mod format;
 pub mod formation;
 pub mod ratings;
 pub mod skill;
+pub mod teams;
 
 mod search;
 
