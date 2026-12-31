@@ -38,7 +38,8 @@
 //! ```
 //!
 //! Keep one [`Skill`] for each player **and kind of match**: a good duelist is
-//! not yet a good team player. [`ladder`](crate::ladder) does that.
+//! not yet a good team player. [`ladder`](crate::ladder) does that, and
+//! [`subspace`](crate::subspace) has rules for the usual SubSpace modes.
 //!
 //! The default numbers are starting points and not calibrated for any game.
 //! [`Ladder::review`](crate::ladder::Ladder::review) tells which rules would

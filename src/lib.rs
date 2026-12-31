@@ -12,7 +12,8 @@
 //! - [`ratings`] changes ratings after a result;
 //! - [`skill`] is an MMR: Elo, Glicko, OpenSkill or your own, for any teams;
 //! - [`ladder`] keeps players, records, ranks, seasons and leaderboards;
-//! - [`teams`] makes two even teams out of whoever is there.
+//! - [`teams`] makes two even teams out of whoever is there;
+//! - [`subspace`] has ready-made rules for the usual SubSpace matches.
 //!
 //! The library has no dependencies, reads no clock, uses no randomness and
 //! does no input or output. The same calls give the same answers, except that
@@ -26,6 +27,7 @@ pub mod formation;
 pub mod ladder;
 pub mod ratings;
 pub mod skill;
+pub mod subspace;
 pub mod teams;
 
 mod search;
